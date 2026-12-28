@@ -1331,8 +1331,8 @@ function show(view){
 }
 // Lets the page that embeds this tracker size the iframe to fit.
 function contentHeight(){ const b=document.body, cs=getComputedStyle(b); return Math.ceil(b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
-let lastH=0;
-function sendHeight(){ requestAnimationFrame(()=>{ const h=contentHeight(); if(h===lastH) return; lastH=h; try { parent.postMessage({fprVotingTrackerHeight: h}, '*'); } catch(e){} }); }
+function sendHeight(){ requestAnimationFrame(()=>{ try { parent.postMessage({fprVotingTrackerHeight: contentHeight()}, '*'); } catch(e){} }); }
+[500,1500,3000].forEach(t=>setTimeout(sendHeight,t));
 try { new ResizeObserver(sendHeight).observe(document.body); } catch(e){}
 
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show(t.dataset.view)));
