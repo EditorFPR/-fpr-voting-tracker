@@ -1330,7 +1330,10 @@ function show(view){
   sendHeight();
 }
 // Lets the page that embeds this tracker size the iframe to fit.
-function sendHeight(){ requestAnimationFrame(()=>{ try { parent.postMessage({fprVotingTrackerHeight: document.documentElement.scrollHeight}, '*'); } catch(e){} }); }
+function contentHeight(){ const b=document.body, cs=getComputedStyle(b); return Math.ceil(b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+let lastH=0;
+function sendHeight(){ requestAnimationFrame(()=>{ const h=contentHeight(); if(h===lastH) return; lastH=h; try { parent.postMessage({fprVotingTrackerHeight: h}, '*'); } catch(e){} }); }
+try { new ResizeObserver(sendHeight).observe(document.body); } catch(e){}
 
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show(t.dataset.view)));
 document.getElementById('q').addEventListener('input', renderVotes);
