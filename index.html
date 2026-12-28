@@ -116,7 +116,7 @@ table.mps thead th { font-family:'Inter', sans-serif; font-size:11px; letter-spa
   </div>
 
   <div class="view" id="view-mps">
-    <p class="muted" style="margin-bottom:14px">Only MPs whose vote is named in the official record or in a published news report appear here. Most electronic votes in Fiji's Parliament are recorded as totals only, so most MPs' individual votes are not on the public record.</p>
+    <p class="muted" style="margin-bottom:14px">Only MPs whose vote is named in the official record or in a published news report appear here. For the third reading of the Constitution (Amendment) Bill, Parliament's electronic voting record names all 52 MPs who voted. For most other votes, the published record gives totals only.</p>
     <div class="controls"><input type="search" id="mpq" placeholder="Search MP name" aria-label="Search MP name"></div>
     <div class="scroll"><table class="mps"><thead><tr><th>MP</th><th>Vote</th><th>Bill</th><th>Source</th></tr></thead><tbody id="mp-rows"></tbody></table></div>
   </div>
@@ -125,7 +125,7 @@ table.mps thead th { font-family:'Inter', sans-serif; font-size:11px; letter-spa
     <div class="method">
       <h2 class="section-h" style="margin-top:4px">How this tracker works</h2>
       <p><strong>Totals come from the official record.</strong> Where Parliament's Daily Hansard is published, we take the totals from it and link the page. Where it is not yet published, we use the totals the Speaker announced, as reported by at least one news outlet, and say so.</p>
-      <p><strong>Names come only from a named source.</strong> Fiji's Parliament votes electronically, and the Hansard usually prints totals without listing how each MP voted. We record an individual MP's vote only when the Hansard, or a published news report, names them. We never work out an MP's vote from their party.</p>
+      <p><strong>Names come only from a named source.</strong> Fiji's Parliament votes electronically, and the Hansard usually prints totals without listing how each MP voted. We record an individual MP's vote only when the Hansard, Parliament's electronic voting record, or a published news report names them. Where Parliament has provided the electronic record for a vote, we publish it in full and link the document. We never work out an MP's vote from their party.</p>
       <p><strong>Groups are reported as groups.</strong> Where reports describe how a party or group voted without naming each member, we show that description under the vote, not as individual records.</p>
       <p><strong>Corrections.</strong> If you find an error, email <a href="mailto:editor@fijipoliticalreview.com">editor@fijipoliticalreview.com</a>. Corrections are noted on <a href="https://fijipoliticalreview.com/corrections/" target="_top">our corrections page</a>.</p>
     </div>
@@ -146,20 +146,69 @@ const VOTES = [
     result:'Passed', ayes:35, noes:17, abstained:0, notVoted:0, present:52,
     threshold:'Two-thirds of the 52 MPs present and eligible to vote: 35 votes needed.',
     summary:'The vote that sent the Bill to the national referendum on 3 February 2027. It passed with exactly the 35 votes required, after Opposition MPs who had walked out returned to the chamber.',
-    groups:'According to fijivillage, the 35 votes for came from 19 People\u2019s Alliance MPs, the Ioane Naivalurua Group of 11, the 3 SODELPA MPs, and NFP MPs Pio Tikoduadua and Sashi Kiran. The 17 votes against came from members of the Opposition and NFP MPs Biman Prasad and Lenora Qereqeretabua. PINA reported no abstentions.',
+    groups:'According to fijivillage, the 35 votes for came from 19 People\u2019s Alliance MPs, the Ioane Naivalurua Group of 11, the 3 SODELPA MPs, and NFP MPs Pio Tikoduadua and Sashi Kiran. The 17 votes against came from members of the Opposition and NFP MPs Biman Prasad and Lenora Qereqeretabua. PINA reported no abstentions. Parliament\u2019s electronic record groups the vote as Government 35 for and 2 against, and Opposition 15 against; two seats were vacant.',
     named:[
-      {name:'Pio Tikoduadua', party:'NFP (expelled after this vote)', vote:'aye', src:'fijivillage'},
-      {name:'Sashi Kiran', party:'NFP (expelled after this vote)', vote:'aye', src:'fijivillage'},
-      {name:'Biman Prasad', party:'NFP', vote:'no', src:'fijivillage'},
-      {name:'Lenora Qereqeretabua', party:'NFP', vote:'no', src:'fijivillage'}
+      {name:'Alitia Bainivalu', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Parveen Bala', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Aliki Bia', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Mosese Bulitavu', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Hem Chand', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Sakiasi Ditoko', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Viliame Gavoka', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Esrom Immanuel', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Manoa Kamikamica', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Sashi Kiran', party:'Government', vote:'aye', src:'Parliament record', note:'NFP, expelled after this vote'},
+      {name:'Sanjay Kirpal', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Semi Koroilavesau', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Faiyaz Koya', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Shalen Kumar', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Premila Kumar', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Ketan Lal', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Virendra Lal', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Ratu Atonio Lalabalavu', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Alvick Maharaj', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Ioane Naivalurua', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Maciu Nalumisa', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Sachida Nand', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Joseph Nand', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Vijay Nath', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Viliame Naupoto', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Ratu Josaia Niudamu', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Viam Pillay', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Biman Prasad', party:'Government', vote:'no', src:'Parliament record', note:'NFP'},
+      {name:'Lenora Qereqeretabua', party:'Government', vote:'no', src:'Parliament record', note:'NFP'},
+      {name:'Sitiveni Rabuka', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Aseri Radrodro', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Kalaveti Ravu', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Penioni Ravunawa', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Taito Rokomatu', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Jese Saukuru', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Inia Seruiratu', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Rinesh Sharma', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Charan Singh', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Lynda Tabuya', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Pio Tikoduadua', party:'Government', vote:'aye', src:'Parliament record', note:'NFP, expelled after this vote'},
+      {name:'Sakiusa Tubuna', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Alipate Tuicolo', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Naisa Tuinaceva', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Ro Filipe Tuisawau', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Isikeli Tuiwailevu', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Tomasi Tunabuna', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Siromi Turaga', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Jone Usamate', party:'Opposition', vote:'no', src:'Parliament record'},
+      {name:'Ratu Rakiuta Vakalalabure', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Iliesa Vanawalu', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Ifereimi Vasu', party:'Government', vote:'aye', src:'Parliament record'},
+      {name:'Filimoni Vosarogo', party:'Government', vote:'aye', src:'Parliament record'}
     ],
     hansard:null,
     sources:[
+      {key:'Parliament record', label:'Parliament of Fiji, electronic voting record, Constitution (Amendment) Bill 2026, 17 December 2026 (PDF)', url:'records/2026-12-17-constitution-amendment-bill-third-reading.pdf'},
       {key:'fijivillage', label:'fijivillage, Parliament passes Constitution Bill after support from Tikoduadua and Kiran', url:'https://www.fijivillage.com/news/parliament-passes-constitution-bill-after-support-from-tikoduadua-and-kiran-36e013/'},
       {key:'FBC', label:'FBC News, Constitution Bill passes as Fiji moves towards Referendum, 17 December 2026', url:'https://www.fbcnews.com.fj/news/constitution-bill-passes-as-fiji-moves-towards-referendum/'},
       {key:'PINA', label:'PINA, Fiji Parliament passes Constitution Amendment Bill 2026, 18 December 2026', url:'https://pina.com.fj/2026/12/18/fiji-parliament-passes-constitution-amendment-bill-2026/'}
     ],
-    hansardNote:'The Daily Hansard for 17 December 2026 was not yet published when this entry was written. Totals are as announced in the chamber and reported by FBC News and PINA.'
+    hansardNote:'Individual votes are from Parliament\u2019s electronic voting record for this division, provided by the Parliament of Fiji. The Daily Hansard for 17 December 2026 was not yet published when this entry was updated.'
   },
   {
     id:'bill32-2r', date:'2026-10-02', title:'Constitution (Amendment) Bill 2026 (Bill 32): second reading', cat:'constitutional',
