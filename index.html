@@ -76,7 +76,7 @@ table.mps thead th { font-family:'Inter', sans-serif; font-size:11px; letter-spa
 <div class="hero">
   <div class="eyebrow">Fiji Political Review · Parliamentary Watch</div>
   <h1>How did Parliament vote?</h1>
-  <p class="deck">Every 2026 vote that Parliament has published a voting record for, with the official totals and how each MP voted.</p>
+  <p class="deck">Every recorded vote in Fiji's Parliament in 2026, with the official totals and, where Parliament has published its electronic record, how each MP voted.</p>
   <div class="stats">
     <div><span class="stat-num" id="stat-votes">–</span><span class="stat-label">Votes recorded</span></div>
     <div><span class="stat-num" id="stat-named">–</span><span class="stat-label">MPs named in the record</span></div>
@@ -118,7 +118,7 @@ table.mps thead th { font-family:'Inter', sans-serif; font-size:11px; letter-spa
   </div>
 
   <div class="view" id="view-mps">
-    <p class="muted" style="margin-bottom:14px">Only MPs whose vote is named in the official record or in a published news report appear here. For each division listed here, Parliament's electronic voting record names every MP present and how they voted. Votes taken without a division, such as the unanimous National Referendum Bill, have no individual record.</p>
+    <p class="muted" style="margin-bottom:14px">Only MPs whose vote is named in the official record or in a published news report appear here. Where Parliament has published its electronic voting record for a vote, it names every MP present and how they voted. For a few 2026 votes Parliament has published only totals, in its Minutes of Proceedings, and those show no names.</p>
     <div class="controls"><input type="search" id="mpq" placeholder="Search MP name" aria-label="Search MP name"></div>
     <div class="scroll"><table class="mps"><thead><tr><th>MP</th><th>Vote</th><th>Bill</th><th>Source</th></tr></thead><tbody id="mp-rows"></tbody></table></div>
   </div>
@@ -429,7 +429,7 @@ const VOTES = [
   {
     id:'so51-redcross', date:'2026-12-01', title:'Fiji Red Cross Society Bill 2026: Standing Order 51 motion', cat:'other',
     result:'Accepted', ayes:31, noes:10, abstained:0, notVoted:10,
-    summary:'Vote on the motion under Standing Order 51 for the Bill to be considered without delay.',
+    summary:'The motion under Standing Order 51 for the Bill to be considered without delay, pass through all its stages at one sitting and not be referred to a committee.',
     named:[
       {name:'Alitia Bainivalu', party:'Government', vote:'aye', src:'Parliament record'},
       {name:'Parveen Bala', party:'Opposition', vote:'no', src:'Parliament record'},
@@ -484,7 +484,7 @@ const VOTES = [
       {name:'Filimoni Vosarogo', party:'Government', vote:'aye', src:'Parliament record'}
     ],
     hansard:null,
-    hansardNote:'Individual votes are from Parliament\u2019s electronic voting record.',
+    hansardNote:'Individual votes are from Parliament\u2019s electronic voting record. The Daily Hansard records 11 not voting, one more than the electronic record, which lists Viam Pillay as absent.',
     sources:[
       {key:'Parliament record', label:'Parliament of Fiji, electronic voting record, Fiji Red Cross Society Bill 2026, Standing Order 51 motion, 1 December 2026 (PDF)', url:'https://www.parliament.gov.fj/wp-content/uploads/2026/12/Fiji-Red-Cross-Society-Bill-2026.pdf'}
     ]
@@ -492,7 +492,7 @@ const VOTES = [
   {
     id:'so51-military-justice', date:'2026-12-01', title:'Military Justice Bill 2026: Standing Order 51 motion', cat:'security',
     result:'Accepted', ayes:24, noes:7, abstained:0, notVoted:20,
-    summary:'Vote on the motion under Standing Order 51 for the Bill to be considered without delay.',
+    summary:'The motion under Standing Order 51 for the Bill to be considered without delay, pass through all its stages at one sitting and not be referred to a committee.',
     named:[
       {name:'Alitia Bainivalu', party:'Government', vote:'aye', src:'Parliament record'},
       {name:'Parveen Bala', party:'Opposition', vote:'nv', src:'Parliament record'},
@@ -547,7 +547,7 @@ const VOTES = [
       {name:'Filimoni Vosarogo', party:'Government', vote:'nv', src:'Parliament record'}
     ],
     hansard:null,
-    hansardNote:'Individual votes are from Parliament\u2019s electronic voting record.',
+    hansardNote:'Individual votes are from Parliament\u2019s electronic voting record. The Daily Hansard records 21 not voting, one more than the electronic record, which lists Viam Pillay as absent.',
     sources:[
       {key:'Parliament record', label:'Parliament of Fiji, electronic voting record, Military Justice Bill 2026, Standing Order 51 motion, 1 December 2026 (PDF)', url:'https://www.parliament.gov.fj/wp-content/uploads/2026/12/Military-Justice-Bill-2026.pdf'}
     ]
@@ -555,7 +555,7 @@ const VOTES = [
   {
     id:'so51-rfmf', date:'2026-12-01', title:'Republic of Fiji Military Forces Bill 2026: Standing Order 51 motion', cat:'security',
     result:'Accepted', ayes:28, noes:7, abstained:0, notVoted:16,
-    summary:'Vote on the motion under Standing Order 51 for the Bill to be considered without delay.',
+    summary:'The motion under Standing Order 51 for the Bill to be considered without delay, pass through all its stages at one sitting and not be referred to a committee.',
     named:[
       {name:'Alitia Bainivalu', party:'Government', vote:'aye', src:'Parliament record'},
       {name:'Parveen Bala', party:'Opposition', vote:'nv', src:'Parliament record'},
@@ -610,7 +610,7 @@ const VOTES = [
       {name:'Filimoni Vosarogo', party:'Government', vote:'aye', src:'Parliament record'}
     ],
     hansard:null,
-    hansardNote:'Individual votes are from Parliament\u2019s electronic voting record.',
+    hansardNote:'Individual votes are from Parliament\u2019s electronic voting record. The Daily Hansard records 17 not voting, one more than the electronic record, which lists Viam Pillay as absent.',
     sources:[
       {key:'Parliament record', label:'Parliament of Fiji, electronic voting record, Republic of Fiji Military Forces Bill 2026, Standing Order 51 motion, 1 December 2026 (PDF)', url:'https://www.parliament.gov.fj/wp-content/uploads/2026/12/Republic-of-Fiji-Military-Forces-Bill-2026.pdf'}
     ]
@@ -618,7 +618,7 @@ const VOTES = [
   {
     id:'so51-search-rescue', date:'2026-12-01', title:'Search and Rescue Bill 2026: Standing Order 51 motion', cat:'security',
     result:'Accepted', ayes:31, noes:10, abstained:0, notVoted:10,
-    summary:'Vote on the motion under Standing Order 51 for the Bill to be considered without delay.',
+    summary:'The motion under Standing Order 51 for the Bill to be considered without delay, pass through all its stages at one sitting and not be referred to a committee.',
     named:[
       {name:'Alitia Bainivalu', party:'Government', vote:'aye', src:'Parliament record'},
       {name:'Parveen Bala', party:'Opposition', vote:'no', src:'Parliament record'},
@@ -673,7 +673,7 @@ const VOTES = [
       {name:'Filimoni Vosarogo', party:'Government', vote:'aye', src:'Parliament record'}
     ],
     hansard:null,
-    hansardNote:'Individual votes are from Parliament\u2019s electronic voting record.',
+    hansardNote:'Individual votes are from Parliament\u2019s electronic voting record. The Daily Hansard records 11 not voting, one more than the electronic record, which lists Viam Pillay as absent.',
     sources:[
       {key:'Parliament record', label:'Parliament of Fiji, electronic voting record, Search and Rescue Bill 2026, Standing Order 51 motion, 1 December 2026 (PDF)', url:'https://www.parliament.gov.fj/wp-content/uploads/2026/12/Search-and-Rescue-Bill-2026.pdf'}
     ]
@@ -1196,6 +1196,59 @@ const VOTES = [
     hansardNote:'Individual votes are from Parliament\u2019s electronic voting record.',
     sources:[
       {key:'Parliament record', label:'Parliament of Fiji, electronic voting record, Fiji National University (Amendment) Bill 2026, 13 March 2026 (PDF)', url:'https://www.parliament.gov.fj/wp-content/uploads/2026/03/Fiji-National-UniversityAmendment-Bill-2026.pdf'}
+    ]
+  },
+  {
+    id:'education-bill', date:'2026-05-25', title:'Education Bill 2025 (Bill 34 of 2025): third reading', cat:'other',
+    result:'Passed', ayes:38, noes:14, abstained:0, notVoted:3,
+    summary:'Replaces the Education Act 1966.',
+    named:[], hansard:null,
+    hansardNote:'Parliament has not published an electronic voting record for this vote, so individual MPs are not shown. Totals are from Parliament\u2019s Minutes of Proceedings.',
+    sources:[
+      {key:'Minutes', label:'Parliament of Fiji, Minutes of Proceedings, Monday 25 May 2026 (PDF)', url:'https://www.parliament.gov.fj/wp-content/uploads/2026/07/Final-Minutes-of-Proceedings_Monday-25-May-2026.pdf'},
+      {key:'fijivillage', label:'fijivillage, Education Bill 2025 passed in Parliament', url:'https://www.fijivillage.com/a/education-bill-2025-passed-in-parliament-cd5a9f/'}
+    ]
+  },
+  {
+    id:'tourism-so51', date:'2026-05-26', title:'Tourism Bill 2026: Standing Order 51 motion', cat:'other',
+    result:'Agreed', ayes:37, noes:11, abstained:0, notVoted:7,
+    summary:'The motion under Standing Order 51 for the Bill to be considered without delay, pass through all its stages at one sitting and not be referred to a committee.',
+    named:[], hansard:null,
+    hansardNote:'Parliament has not published an electronic voting record for this vote, so individual MPs are not shown. Totals are from Parliament\u2019s Minutes of Proceedings.',
+    sources:[
+      {key:'Minutes', label:'Parliament of Fiji, Minutes of Proceedings, Tuesday 26 May 2026 (PDF)', url:'https://www.parliament.gov.fj/wp-content/uploads/2026/07/Final-Minutes-of-Proceedings_Tuesday-26-May-2026.pdf'}
+    ]
+  },
+  {
+    id:'tourism-bill', date:'2026-05-28', title:'Tourism Bill 2026: passed', cat:'other',
+    result:'Passed', ayes:34, noes:8, abstained:0, notVoted:13,
+    summary:'Replaces the Hotels and Guest Houses Act 1973 as the law governing the tourism sector.',
+    named:[], hansard:null,
+    hansardNote:'Parliament has not published an electronic voting record for this vote, so individual MPs are not shown. Totals are from Parliament\u2019s Minutes of Proceedings.',
+    sources:[
+      {key:'Minutes', label:'Parliament of Fiji, Minutes of Proceedings, Thursday 28 May 2026 (PDF)', url:'https://www.parliament.gov.fj/wp-content/uploads/2026/07/Final-Minutes-of-Proceedings_Thursday-28-May-2026.pdf'},
+      {key:'Fiji Times', label:'The Fiji Times, Gavoka: New tourism law aims to protect culture, boost economy', url:'https://www.fijitimes.com.fj/gavoka-new-tourism-law-aims-to-protect-culture-boost-economy/'}
+    ]
+  },
+  {
+    id:'marine-areas', date:'2026-08-19', title:'Commercial Use of Marine Areas Bill 2025: passed', cat:'other',
+    result:'Passed', ayes:27, noes:0, abstained:7, notVoted:21,
+    summary:'The law on the commercial use of Fiji\u2019s marine areas, including qoliqoli fishing grounds.',
+    named:[], hansard:null,
+    hansardNote:'Parliament has not published an electronic voting record for this vote, so individual MPs are not shown. Totals are from Parliament\u2019s Minutes of Proceedings.',
+    sources:[
+      {key:'Minutes', label:'Parliament of Fiji, Minutes of Proceedings, Wednesday 19 August 2026 (PDF)', url:'https://www.parliament.gov.fj/wp-content/uploads/2026/08/19Aug_Final-Minutes-of-Proceedings_Wednesday-19-August-2026.pdf'},
+      {key:'PINA', label:'PINA, Fiji\u2019s Commercial Use of Marine Areas Bill fails to restore qoliqoli ownership: Rewa chief', url:'https://pina.com.fj/2026/08/21/fijis-commercial-use-of-marine-areas-bill-fails-to-restore-qoliqoli-ownership-rewa-chief/'}
+    ]
+  },
+  {
+    id:'treaties-vuvale', date:'2026-11-06', title:'Approval of the Fiji\u2013Australia Vuvale Union and the Ocean of Peace Alliance (Veitacini Treaty)', cat:'other',
+    result:'Agreed', ayes:27, noes:7, abstained:1, notVoted:18,
+    summary:'Parliament\u2019s approval of two treaties under section 51 of the Constitution, moved by the Hon. Sevuloni Valenitabua.',
+    named:[], hansard:null,
+    hansardNote:'Parliament has not published an electronic voting record for this vote, so individual MPs are not shown. Totals are from Parliament\u2019s Minutes of Proceedings.',
+    sources:[
+      {key:'Minutes', label:'Parliament of Fiji, Minutes of Proceedings, Friday 6 November 2026 (PDF)', url:'https://www.parliament.gov.fj/wp-content/uploads/2026/12/6Nov_5Final-Minutes-of-Proceedings_Friday-6-November-2026.pdf'}
     ]
   }
 ];
